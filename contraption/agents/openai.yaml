@@ -1,4 +1,4 @@
 interface:
   display_name: "Contraption"
-  short_description: "Pair an iPad and propose Contraption project edits"
+  short_description: "Build and test Contraption projects directly on iPad"
   default_prompt: "Use $contraption to connect my iPad and explain how my current project works."
