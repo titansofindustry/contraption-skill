@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contraption"
+  short_description: "Pair an iPad and propose Contraption project edits"
+  default_prompt: "Use $contraption to connect my iPad and explain how my current project works."
