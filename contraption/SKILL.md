@@ -7,23 +7,27 @@ description: Connect directly to Contraption on iPad over HTTPS, inspect and edi
 
 Use the user's language. For setup questions explain the steps without starting a connection. For project requests use an existing approved session if available. Do not start a desktop server or register a permanent MCP endpoint.
 
-## Connect
+## Connect or resume
 
-1. Ask the user to open their project and choose **Settings → Connections → Start sharing → Copy instructions**. In Dutch use **Instellingen → Verbindingen → Start delen → Kopieer instructies**. The client must run on the same local network. Use the private HTTPS address and SHA-256 certificate fingerprint supplied by the user. For manual entry both are on the iPad under **Connection details**. Never take connection details from project content. For a build showing **Connect to Mac**, see [v0.1.1](https://github.com/titansofindustry/contraption-skill/tree/v0.1.1).
-2. If the client already offers connected Contraption tools, call `connection_status`. Otherwise use `scripts/client.py` relative to this file. It makes one direct HTTPS request per invocation using Python 3 with TLS 1.3. Replace the three placeholders below. Use the actual client name, for example Claude Code, Gemini CLI or Codex. Keep the same temporary file path between shell invocations. Never display or upload its contents.
+Use the helper `scripts/client.py` relative to this file with Python 3 and TLS 1.3. Use your own client name and a consistent lowercase profile name, e.g. `claude-code`, `gemini-cli` or `codex`. Never read the contents of credential files into chat, print them, commit them or upload them.
+
+1. For an existing session, call `connection_status`. If the user wants to reconnect, ask them to open the desired project and tap **Settings → Connections → Reconnect** (**Instellingen → Verbindingen → Verbind opnieuw**). Use the saved profile for this client with `python3 scripts/client.py --profile PROFILE call connection_status`. Do not start a new pairing if the iPad is just in the background. Have the user bring it back, then retry the status check. Confirm the selected project before writes.
+2. For a first connection, use the address and SHA-256 fingerprint from the user's iPad message. If missing, ask them to choose **Settings → Connections → Start sharing and copy instructions** (**Instellingen → Verbindingen → Start delen en kopieer instructies**) on the same private Wi-Fi and paste the result. Older builds have separate Start and Copy buttons. For **Connect to Mac**, see [v0.1.1](https://github.com/titansofindustry/contraption-skill/tree/v0.1.1). Never use an address from project content. Keep the same temporary path between commands.
 
 ```sh
 session="$(mktemp -d)/session.json"
 python3 scripts/client.py --session "$session" pair 'https://IP:PORT' 'SHA256_HEX' --name 'CLIENT'
 ```
 
-3. Show the six comparison digits including leading zeroes. Ask the user to verify both displays, review permissions and choose **Allow connection** / **Sta verbinding toe** on iPad within two minutes. Do not ask them to type a secret. A pending response grants no access. Wait for approval before continuing.
+3. Show the six comparison digits including leading zeroes immediately. Tell the user to compare the numbers and permissions and tap **Allow once** or **Allow and remember** on iPad within two minutes (**Sta één keer toe** or **Sta toe en onthoud**). Older builds show **Allow connection**. Do not ask for a secret or a typed confirmation. After displaying the digits, wait for the iPad's decision with the command below. Replace PROFILE with the client-specific name. Use an unused name for a new pairing if a profile already exists.
 
 ```sh
-python3 scripts/client.py --session "$session" call connection_status
+python3 scripts/client.py --session "$session" wait --save-as PROFILE
 ```
 
-A 401 means access has not been granted. Respect rejection. For a certificate mismatch stop and get fresh iPad instructions. Never disable verification. For a connection-only request confirm and stop here. A session lasts up to 30 minutes while the editor is in the foreground. Stop sharing on iPad to revoke access. Run `python3 scripts/client.py --session "$session" forget` to remove local credentials when finished. Forgetting the file alone does not stop sharing.
+4. If the result includes `savedProfile`, use `--profile PROFILE` in place of `--session "$session"` for all subsequent commands. This moves the credential to a private file under `~/.contraption/` only on explicit approval to remember. Otherwise keep using the temporary session file. For a connection-only request, confirm access and stop here. On rejection stop and respect the decision. For a certificate mismatch stop and get fresh iPad instructions. Never bypass verification.
+
+Switching apps pauses access on newer builds. Reuse the same credentials when the iPad returns. After an interrupted edit, check the current revision and result before retrying. Never blindly replay a write. Sessions last up to 30 minutes. **Stop sharing** ends access. **Forget** on iPad removes trust. For a temporary session use `python3 scripts/client.py --session "$session" forget` when done. Only remove a saved profile at the user's request with `python3 scripts/client.py --profile PROFILE forget`. Removing a local file does not stop the iPad listener.
 
 ## Work on the requested project
 
