@@ -14,11 +14,11 @@ Use the Contraption MCP tools in the same client session throughout. For a quest
 - **Connected** — Follow the request. If the user only wanted to pair, confirm the connection and stop.
 - **Awaiting review** — Let the user decide on the existing proposal before staging anything else.
 
-**English** — On the same Wi-Fi, open your project on iPad. Choose **Project menu → MCP edits → Connect to Mac**. Enter the 10 digits from the Mac window, including leading zeroes, and tap **Find Mac**. Check the Mac and project, tap **Connect and share**, and leave the sheet open.
+**English** — On the same Wi-Fi, open your project on iPad. Choose **Project menu → Settings → Connections → Connect to Mac**. Older builds use **Project menu → MCP edits → Connect to Mac**. Enter the 10 digits from the Mac window, including leading zeroes, and tap **Find Mac**. Check the Mac and project, tap **Connect and share**, and leave the sheet open.
 
-**Nederlands** — Gebruik hetzelfde wifinetwerk en open je project op de iPad. Kies **Projectmenu → Bewerken met MCP → Verbind met Mac**. Voer de 10 cijfers op je Mac in, ook de nullen vooraan, en tik op **Zoek Mac**. Controleer de Mac en het project, tik op **Verbind en deel** en laat het venster open.
+**Nederlands** — Gebruik hetzelfde wifinetwerk en open je project op de iPad. Kies **Projectmenu → Instellingen → Verbindingen → Verbind met Mac**. Kies in oudere versies **Projectmenu → Bewerken met MCP → Verbind met Mac**. Voer de 10 cijfers op je Mac in, ook de nullen vooraan, en tik op **Zoek Mac**. Controleer de Mac en het project, tik op **Verbind en deel** en laat het venster open.
 
-If discovery fails, check Local Network access, scan the QR code or copy the invitation directly from the Mac into the iPad sheet. Pairing is single-use. Closing the window or sheet, backgrounding the app, or reaching 30 minutes ends sharing. Use `disconnect_ipad` when asked to end it.
+If discovery fails, check Local Network access. Open **Advanced** (**Geavanceerd**) to scan the QR code or copy the invitation directly from the Mac into the iPad sheet. Pairing is single-use. Closing the window or sheet, backgrounding the app, or reaching 30 minutes ends sharing. Use `disconnect_ipad` when asked to end it.
 
 ## Inspect and propose
 

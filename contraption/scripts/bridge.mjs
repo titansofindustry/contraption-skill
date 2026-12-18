@@ -226,7 +226,7 @@ function run(name, args) {
     const data = projectEdit(args, read()[0], schema, events)
     if (live) return live.stage(data)
     stage('edit.json', data)
-    return simulated ? 'In MCP edits, choose Review Mac edit.' : 'Open edit.json in MCP edits to review.'
+    return simulated ? 'In Settings → Connections → Advanced, choose Review Mac edit.' : 'Open edit.json in Settings → Connections → Advanced to review.'
   }
   if (name !== 'stage_remix') throw Error('Unknown tool')
   if (args.version !== undefined && args.version !== 10) throw Error('Unsupported project version')
@@ -370,7 +370,7 @@ function run(name, args) {
   const data = JSON.stringify({...args,revision:undefined,version:10,id:randomUUID(),pieces,variables,screenActions,companion})
   if (Buffer.byteLength(data) >= 100000) throw Error('Project too large')
   stage('draft.json',data)
-  return simulated ? 'Choose Import MCP draft in the simulator project menu.' : 'Import draft.json in Contraption.'
+  return simulated ? 'In My projects, hold Import project and choose Import MCP draft.' : 'Import draft.json in Contraption.'
 }
 for await (const line of createInterface({input:process.stdin})) {
   let request

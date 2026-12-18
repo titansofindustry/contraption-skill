@@ -19,8 +19,8 @@ struct PairView: View {
         Text(tr("Connect to Contraption", "Verbind met Contraption")).font(.title.bold())
         Text(
           tr(
-            "On your iPad, open MCP edits → Connect to Mac. Enter this code within two minutes.",
-            "Open op je iPad Bewerken met MCP → Verbind met Mac. Voer deze code binnen twee minuten in."))
+            "On iPad, open Settings → Connections → Connect to Mac. Enter this code within two minutes.",
+            "Open op je iPad Instellingen → Verbindingen → Verbind met Mac. Voer deze code binnen twee minuten in."))
         Text(verbatim: "\(code.prefix(5)) \(code.suffix(5))")
           .font(.system(size: 36, weight: .bold, design: .monospaced))
           .textSelection(.enabled).foregroundStyle(.purple)

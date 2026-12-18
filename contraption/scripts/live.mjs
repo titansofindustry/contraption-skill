@@ -61,9 +61,9 @@ function showWindow(invitation, close) {
 }
 
 const pairingSteps = [
-  'On the same Wi-Fi, open your project on iPad and choose Project menu → MCP edits → Connect to Mac.',
+  'On the same Wi-Fi, open your project on iPad and choose Project menu → Settings → Connections → Connect to Mac. Older versions use Project menu → MCP edits → Connect to Mac.',
   'Enter the 10-digit code from the Mac window on the iPad and tap Find Mac. Allow local network access.',
-  'If discovery fails, scan the QR code or copy the invitation on the Mac and use Paste on the iPad.',
+  'If discovery fails, open Advanced on the iPad and scan the QR code or copy the invitation on the Mac and use Paste on the iPad.',
   'Verify the Mac and project, then tap Connect and share. Keep the sheet open.',
   'The invitation works once and expires in two minutes. Never share the code, QR image or invitation in chat.'
 ].join(' ')
